@@ -7,7 +7,7 @@ const cx = (...a: (string | false | undefined)[]) => a.filter(Boolean).join(" ")
 export function Logo() {
   return (
     <Link href="/" aria-label="Resolution Twin, home" className="inline-flex min-h-11 items-center gap-2 font-bold text-[15px]">
-      <span className="size-3.5 bg-lime" />
+      <span aria-hidden className="inline-flex size-[26px] items-center justify-center rounded-[7px] bg-bg font-display text-[13px] leading-none"><span className="text-lime">R</span><span className="text-text rotate-[7deg]">T</span></span>
       resolution/twin
     </Link>
   );
