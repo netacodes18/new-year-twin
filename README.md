@@ -1,5 +1,7 @@
 # Resolution Twin
 
+Live: https://new-year-twin.vercel.app
+
 Write your 2027 resolution (140 characters). On **31 Dec 2026, 9:00 PM IST** everyone is matched with the stranger whose resolution is closest in meaning, and gets a shareable card. Up to three resolutions per person, each with its own twin. No chat, ever.
 
 ## How matching works
