@@ -27,11 +27,14 @@ const wrap = "mx-auto w-full max-w-[440px] md:max-w-[640px] lg:max-w-[1200px] px
 
 export default function Home() {
   const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  const jsonLd = {
-    "@context": "https://schema.org", "@type": "WebApplication", name: "Resolution Twin", url: site,
-    description: "Write your 2027 resolution. On 31 Dec at 9 PM IST, meet the stranger whose resolution is closest to yours.",
-    applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-  };
+  const jsonLd = [
+    { "@context": "https://schema.org", "@type": "WebSite", name: "Resolution Twin", alternateName: ["ResolutionTwin", "Resolution Twin 2027"], url: `${site}/` },
+    {
+      "@context": "https://schema.org", "@type": "WebApplication", name: "Resolution Twin", url: site,
+      description: "Write your 2027 resolution. On 31 Dec at 9 PM IST, meet the stranger whose resolution is closest to yours.",
+      applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    },
+  ];
   return (
     <main className="overflow-x-clip pb-[calc(48px+env(safe-area-inset-bottom))]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
