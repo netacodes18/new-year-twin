@@ -1,0 +1,4 @@
+project_id = "resolution-twin"
+
+[functions.embed]
+verify_jwt = false

@@ -1,0 +1,4 @@
+// Client-safe Supabase config. Accepts the new "publishable" key name or the legacy "anon" key.
+// Each NEXT_PUBLIC_ variable must be written out in full so Next can inline it into the browser bundle.
+export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+export const SUPABASE_PUBLIC_KEY = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)!;
