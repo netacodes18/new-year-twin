@@ -89,7 +89,7 @@ export function Waiting({ items, initial, name }: { items: Item[]; initial: stri
         {items.length > 1 && <p className="text-muted text-sm">Each one gets its own twin on 31.12.</p>}
       </div>
 
-      <LiveCount suffix="resolutions in" />
+      <LiveCount />
       <section className="rounded-[18px] bg-surface border border-border2 p-5 space-y-4">
         <h2 className="display text-[34px]">More people = <span className="text-lime">better twins.</span></h2>
         <div className="grid grid-cols-2 gap-3">
