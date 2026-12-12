@@ -16,7 +16,7 @@ function Privacy() {
       <H>What we never do</H>
       <P>We never sell your data, show ads, or let people message each other. Nudges are a count, nothing more. There are no chats, no DMs and no free text between users.</P>
       <H>Who helps us run this</H>
-      <P>Supabase (database and sign-in), Vercel (hosting), Google (sign-in), Cloudflare (bot check), Resend (sign-in code emails from in-app browsers) and OpenAI (a safety check on your resolution text, when enabled). IP addresses are used only for rate limiting and are cleared within a few days.</P>
+      <P>Supabase (database and sign-in), Vercel (hosting, plus privacy-friendly visit counts and page speed stats that use no cookies and don't identify you), Google (sign-in), Cloudflare (bot check), Resend (sign-in code emails from in-app browsers) and OpenAI (a safety check on your resolution text, when enabled). IP addresses are used only for rate limiting and are cleared within a few days.</P>
       <H>When it&rsquo;s deleted</H>
       <P>You can delete everything yourself at any time from Your stuff; it is erased straight away. {DELETION_DATE ? <>Whatever is left is deleted on <b className="text-text">{DELETION_DATE}</b>. </> : null}Cards you already posted elsewhere stay where you posted them.</P>
       <H>Questions</H>
