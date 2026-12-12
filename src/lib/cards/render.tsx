@@ -35,7 +35,42 @@ function Logo({ s }: { s: number }) {
   );
 }
 
+function MultiCard({ d, f }: { d: CardData; f: Format }) {
+  const list = d.all!;
+  const story = f === "story";
+  const square = f === "square";
+  const name = d.mine.name.trim().toUpperCase();
+  const head = name ? `${name}'S 2027 RESOLUTIONS:` : "MY 2027 RESOLUTIONS:";
+  const base = (story ? 76 : square ? 44 : 56) * (list.length >= 3 ? 0.9 : 1);
+  const tilt = [-2, 1.5, -1.5];
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: C.lime, padding: square ? 56 : 72, color: C.bg }}>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", alignSelf: "flex-start", background: C.bg, color: C.text, fontFamily: "Grotesk", fontWeight: 700, fontSize: 34, padding: "12px 24px", transform: "rotate(-3deg)", marginBottom: square ? 20 : 36 }}>TWINS DROP 31.12 · 9PM IST</div>
+        <div style={{ display: "flex", fontFamily: anton, fontSize: (story ? 112 : square ? 68 : 88), lineHeight: 0.92, textTransform: "uppercase" }}>{head}</div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {list.map((b, i) => (
+          <div key={i} style={{ display: "flex", alignItems: "center", background: C.text, borderRadius: 30, padding: square ? 24 : 36, marginBottom: i < list.length - 1 ? (square ? 24 : 40) : 0, boxShadow: "12px 12px 0 #0D0D0D", transform: `rotate(${tilt[i % 3]}deg)` }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, width: base * 1.3, height: base * 1.3, borderRadius: base, background: C.bg, color: C.lime, fontFamily: anton, fontSize: base * 0.9, marginRight: 28 }}>{i + 1}</div>
+            <div style={{ display: "flex", flex: 1, fontFamily: anton, textTransform: "uppercase", fontSize: fit(b.length, base), lineHeight: 0.95 }}>{b}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", alignItems: "center", border: "8px dashed #0D0D0D", borderRadius: 30, padding: square ? 20 : 28 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: square ? 80 : 110, height: square ? 80 : 110, background: C.bg, color: C.lime, borderRadius: 24, fontFamily: anton, fontSize: square ? 64 : 84, marginRight: 28 }}>?</div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontFamily: anton, fontSize: story ? 78 : 56, lineHeight: 1 }}>{list.length} TWINS WAITING</div>
+          <div style={{ display: "flex", fontFamily: "Grotesk", fontWeight: 700, fontSize: story ? 34 : 26, marginTop: 8 }}>unlock 31.12 · 9 PM IST</div>
+        </div>
+      </div>
+      <div style={{ display: "flex", background: C.bg, padding: 24, borderRadius: 4 }}><Logo s={0.9} /></div>
+    </div>
+  );
+}
+
 function PreCard({ d, f }: { d: CardData; f: Format }) {
+  if (d.all) return <MultiCard d={d} f={f} />;
   const story = f === "story";
   const square = f === "square";
   const s = story ? 1 : 0.9;

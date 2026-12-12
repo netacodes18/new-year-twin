@@ -5,11 +5,12 @@ import { similarFloor } from "@/lib/match/score";
 
 export type CardData = {
   mine: { name: string; body: string };
+  all?: string[]; // every resolution of this person (combined pre-reveal card)
   similar?: number; // other people with a similar resolution (pre-reveal card)
   twin?: { name: string; body: string; score: number; weak: boolean };
 };
 
-type Which = { token: string } | { userId: string; resolutionId?: string };
+type Which = { token: string } | { userId: string; resolutionId?: string; all?: boolean };
 
 /** Data for one resolution's card. Names are first names only (the twin never gets city/age on shareable images).
  *  By token: that resolution. By user: the given resolution (must be theirs) or, without one, their first. */
@@ -26,6 +27,11 @@ export async function cardDataFor(match: Which): Promise<CardData | null> {
 
   const { data: p } = await db.from("profiles").select("first_name").eq("user_id", r.user_id).maybeSingle();
   const out: CardData = { mine: { name: p?.first_name ?? "", body: r.body } };
+
+  if (!("token" in match) && match.all) {
+    const { data: rows } = await db.from("resolutions").select("body").eq("user_id", match.userId).order("slot");
+    if (rows && rows.length > 1) { out.all = rows.map((x) => x.body); return out; }
+  }
 
   try {
     const { data: n } = await db.rpc("similar_count", { p_resolution: r.id, p_min: similarFloor });

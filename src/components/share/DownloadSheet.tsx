@@ -14,13 +14,13 @@ export const DownloadIcon = () => (
 );
 
 export function DownloadSheet({ open, onClose, version, resolutionId, options }: { open: boolean; onClose: () => void; version?: string | number; resolutionId?: string; options?: { id: string; label: string }[] }) {
-  const [pick, setPick] = useState<string | undefined>(undefined);
-  const rid = pick ?? resolutionId ?? options?.[0]?.id;
+    const multi = !!options && options.length > 1;
+  const rid = resolutionId ?? options?.[0]?.id;
   const [fmt, setFmt] = useState<(typeof FORMATS)[number]["id"]>("story");
   const [busy, setBusy] = useState(false);
   const [fullImg, setFullImg] = useState(false);
   const cur = FORMATS.find((f) => f.id === fmt)!;
-  const qs = new URLSearchParams({ ...(rid ? { r: rid } : {}), ...(version ? { v: String(version) } : {}) }).toString();
+  const qs = new URLSearchParams({ ...(multi ? { all: "1" } : rid ? { r: rid } : {}), ...(version ? { v: String(version) } : {}) }).toString();
   const src = `/api/card/${fmt}${qs ? `?${qs}` : ""}`;
   const filename = `resolution-twin-2027-${fmt}.png`;
 
@@ -45,14 +45,6 @@ export function DownloadSheet({ open, onClose, version, resolutionId, options }:
     <Sheet open={open} onClose={() => { setFullImg(false); onClose(); }}>
       <div className="space-y-4">
         <h2 className="display text-[32px]">Download your card</h2>
-        {options && options.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]" role="radiogroup" aria-label="Which resolution">
-            {options.map((o, n) => (
-              <button key={o.id} role="radio" aria-checked={rid === o.id} onClick={() => setPick(o.id)}
-                className={`min-h-11 shrink-0 rounded-full border-2 px-4 text-[13px] font-bold ${rid === o.id ? "bg-text text-bg border-text" : "border-border2 text-text"}`}>{n + 1} · {o.label}</button>
-            ))}
-          </div>
-        )}
         <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Format">
           {FORMATS.map((f) => (
             <button key={f.id} role="radio" aria-checked={fmt === f.id} onClick={() => setFmt(f.id)}

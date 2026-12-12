@@ -17,7 +17,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ format: 
   } else {
     const { data: { user } } = await (await createClient()).auth.getUser();
     if (!user) return NextResponse.json({ error: "auth" }, { status: 401 });
-    data = await cardDataFor({ userId: user.id, resolutionId: new URL(req.url).searchParams.get("r") ?? undefined });
+    data = await cardDataFor({ userId: user.id, resolutionId: new URL(req.url).searchParams.get("r") ?? undefined, all: new URL(req.url).searchParams.has("all") });
   }
   if (!data) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
