@@ -35,3 +35,7 @@ Never show email, surname or Google photo. Nothing more precise than city. Ungue
 ## Notes
 - Score constants (`SIM_LOW` / `SIM_HIGH`) need calibrating on real data: the admin dry run returns a score histogram.
 - Secrets live in `.env.local` (gitignored). Never commit them.
+
+## License
+
+[MIT](LICENSE). The bundled fonts (Anton, Space Grotesk) are separate works under their own open font licenses (SIL OFL).
