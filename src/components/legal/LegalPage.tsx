@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui";
+import { SiteFooter } from "@/components/SiteFooter";
 import { CONTACT_EMAIL, DELETION_DATE, LEGAL_UPDATED } from "@/lib/legal";
 
 const H = ({ children }: { children: React.ReactNode }) => <h2 className="display text-[30px] pt-6 text-lime">{children}</h2>;
@@ -50,11 +51,12 @@ export function LegalPage({ tab }: { tab: "privacy" | "terms" }) {
   );
   return (
     <main className="mx-auto max-w-[440px] px-4 pt-6 pb-[calc(48px+env(safe-area-inset-bottom))]">
-      <Link href="/"><Logo /></Link>
+      <Logo />
       <h1 className="display text-[clamp(44px,13vw,64px)] mt-5">The fine print <span className="hl">(but short).</span></h1>
       <div className="flex gap-3 mt-5" role="tablist">{t("privacy", "Privacy")}{t("terms", "Terms")}</div>
       <div className="space-y-3">{tab === "privacy" ? <Privacy /> : <Terms />}</div>
-      <p className="text-muted text-xs mt-8">Last updated {LEGAL_UPDATED}.</p>
+      <p className="text-muted text-xs mt-8 mb-4">Last updated {LEGAL_UPDATED}.</p>
+      <SiteFooter />
     </main>
   );
 }

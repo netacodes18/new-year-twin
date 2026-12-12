@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
 import { CountUp } from "@/components/CountUp";
 
@@ -5,10 +6,10 @@ const cx = (...a: (string | false | undefined)[]) => a.filter(Boolean).join(" ")
 
 export function Logo() {
   return (
-    <span className="inline-flex items-center gap-2 font-bold text-[15px]">
+    <Link href="/" aria-label="Resolution Twin, home" className="inline-flex min-h-11 items-center gap-2 font-bold text-[15px]">
       <span className="size-3.5 bg-lime" />
       resolution/twin
-    </span>
+    </Link>
   );
 }
 

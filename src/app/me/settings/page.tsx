@@ -7,6 +7,7 @@ import { isRevealed } from "@/lib/phase";
 import { ProfileForm } from "@/components/me/ProfileForm";
 import { SettingsActions } from "@/components/settings/SettingsActions";
 import { Logo, ResolutionCard } from "@/components/ui";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const mask = (e: string) => e.replace(/^(.).*(@.*)$/, (_, a, b) => `${a}•••${b}`);
 
@@ -46,6 +47,7 @@ export default function Settings() {
       <h1 className="display text-[clamp(52px,16vw,76px)]">Your <span className="hl">stuff.</span></h1>
       <Suspense><Content /></Suspense>
       <p className="text-muted text-[13px]">First name and city only. No chat. Delete anytime.</p>
+      <SiteFooter />
     </main>
   );
 }

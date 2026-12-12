@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button, Logo, ResolutionCard, Sticker } from "@/components/ui";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Turnstile } from "./Turnstile";
 import { createClient } from "@/lib/supabase/client";
 import { loadDraft, portableLink, saveDraft } from "@/lib/auth/draft";
@@ -119,6 +120,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     <main className="mx-auto max-w-[440px] px-4 pt-6 pb-[calc(32px+env(safe-area-inset-bottom))] space-y-5">
       <Logo />
       {children}
+      <SiteFooter />
     </main>
   );
 }

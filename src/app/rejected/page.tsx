@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Logo, Sticker } from "@/components/ui";
+import { SiteFooter } from "@/components/SiteFooter";
 import { REASON_COPY } from "@/lib/moderation/regex";
 import { RewriteForm } from "@/components/me/RewriteForm";
 
@@ -21,6 +22,7 @@ export default function Rejected({ searchParams }: { searchParams: Promise<{ why
     <main className="mx-auto max-w-[440px] px-4 pt-6 pb-[calc(40px+env(safe-area-inset-bottom))] space-y-5">
       <Logo />
       <Suspense><Content searchParams={searchParams} /></Suspense>
+      <SiteFooter />
     </main>
   );
 }

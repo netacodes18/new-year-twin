@@ -6,6 +6,7 @@ import { cardDataFor } from "@/lib/cards/data";
 import { DraftBox } from "@/components/landing/DraftBox";
 import { LiveCount } from "@/components/LiveCount";
 import { Logo, MatchBadge, ResolutionCard, Sticker } from "@/components/ui";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
   const { token } = await params;
@@ -65,6 +66,7 @@ export default function Share({ params }: { params: Promise<{ token: string }> }
     <main className="mx-auto max-w-[440px] overflow-x-clip px-4 pt-6 pb-[calc(40px+env(safe-area-inset-bottom))] space-y-6">
       <header className="flex items-center justify-between"><Logo /><Link href="/" className="min-h-11 inline-flex items-center text-sm text-muted underline underline-offset-4">what is this?</Link></header>
       <Suspense><Content params={params} /></Suspense>
+      <SiteFooter />
     </main>
   );
 }
