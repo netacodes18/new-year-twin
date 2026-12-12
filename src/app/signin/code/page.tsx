@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { Logo, Sticker } from "@/components/ui";
 import { OtpInput } from "@/components/auth/OtpInput";
 
-export const metadata = { robots: { index: false, follow: false } };
-
 const mask = (e: string) => e.replace(/^(.).*(@.*)$/, (_, a, b) => `${a}•••${b}`);
 
 export default function Code() {
