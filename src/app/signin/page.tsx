@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { SignInClient } from "@/components/auth/SignInClient";
 import { isInAppBrowser } from "@/lib/auth/inapp-browser";
 
-export const metadata = { title: "Sign in — Resolution Twin" };
+export const metadata = { title: "Sign in — Resolution Twin", robots: { index: false, follow: false } };
 
 async function Content({ searchParams }: { searchParams: Promise<{ d?: string; error?: string }> }) {
   const sp = await searchParams;

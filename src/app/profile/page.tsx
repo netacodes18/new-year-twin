@@ -5,6 +5,8 @@ import { adminClient } from "@/lib/supabase/admin";
 import { ProfileForm } from "@/components/me/ProfileForm";
 import { Logo } from "@/components/ui";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 async function Content() {
   const user = await requireUser();
   const { data: r } = await adminClient().from("resolutions").select("body").eq("user_id", user.id).order("slot").limit(1).maybeSingle();

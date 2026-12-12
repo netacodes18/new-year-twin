@@ -4,6 +4,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { REASON_COPY } from "@/lib/moderation/regex";
 import { RewriteForm } from "@/components/me/RewriteForm";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 async function Content({ searchParams }: { searchParams: Promise<{ why?: string }> }) {
   const { why } = await searchParams;
   const dup = why === "duplicate";

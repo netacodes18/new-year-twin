@@ -26,8 +26,15 @@ const FAQ = [
 const wrap = "mx-auto w-full max-w-[440px] md:max-w-[640px] lg:max-w-[1200px] px-4 lg:px-10";
 
 export default function Home() {
+  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "WebApplication", name: "Resolution Twin", url: site,
+    description: "Write your 2027 resolution. On 31 Dec at 9 PM IST, meet the stranger whose resolution is closest to yours.",
+    applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  };
   return (
     <main className="overflow-x-clip pb-[calc(48px+env(safe-area-inset-bottom))]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className={`${wrap} flex items-center justify-between pt-6`}>
         <Logo />
         <nav className="flex items-center gap-2 lg:gap-6 text-sm">

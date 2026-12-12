@@ -9,6 +9,8 @@ import { SettingsActions } from "@/components/settings/SettingsActions";
 import { Logo, ResolutionCard } from "@/components/ui";
 import { SiteFooter } from "@/components/SiteFooter";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 const mask = (e: string) => e.replace(/^(.).*(@.*)$/, (_, a, b) => `${a}•••${b}`);
 
 async function Content() {

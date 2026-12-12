@@ -3,6 +3,8 @@ import { requireUser } from "@/lib/auth/session";
 import { DeleteConfirm } from "@/components/settings/DeleteConfirm";
 import { Logo, Sticker } from "@/components/ui";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 async function Content() {
   await requireUser();
   const items = ["Your resolution, details and match are erased.", "Your twin gets a new twin, and isn't told why.", "Cards you posted elsewhere stay where you posted them."];

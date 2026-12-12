@@ -7,6 +7,8 @@ import { getMyResolutions } from "@/lib/match/view";
 import { Waiting } from "@/components/me/Waiting";
 import { TwinPager } from "@/components/reveal/TwinPager";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 async function Content() {
   const user = await requireUser();
   const db = adminClient();
